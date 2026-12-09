@@ -1,31 +1,31 @@
 # Ashbound — The Hollow Wilds
 
-Version 0.2: single-player, desktop-first, original low-poly 3D survival game. All assets and game code are included in `index.html`; no external dependencies, accounts, or network requests are required.
+## v0.3 — Beyond the Veil
 
-## Play
+Original, desktop-first, single-player 3D wilderness survival game. [Play on GitHub Pages](https://cameron3547.github.io/ashbound/). No external dependencies or build step.
 
-Open `index.html` in a WebGL-capable browser with hardware acceleration enabled. For consistent browser save behaviour, serve the folder using a static server instead of opening a file directly:
+### The expanded wilderness
 
-```sh
-python -m http.server 8000
-```
+- 450 × 450 metre playable world (previously 146 × 146), with six regions: Briarwood, Mirefen, Cinderreach, Whitewind, Golden Reach and Hollow Expanse.
+- Twelve named exploration sites with one-time supply caches, a local minimap and a world atlas.
+- Five summonable guardians, including the Pale Sovereign and Hollow Sun. New threats: ice stalkers, hollow sentinels and elk.
+- Silver, frost crystals, wild roots, sunleaf, tempered steel, hunter stew, frostweave cloak, silver halberd and dawnforged blade.
+- Stone wells provide clean water, gardens produce roots once per game day, and watchtowers help track exploration. Earlier structures, tools, weight limits and survival mechanics remain.
+- Chunked terrain rendering, regional terrain palettes and hills, new landmark models and visible boss attack-radius markers.
 
-Visit `http://localhost:8000`. For GitHub Pages, upload `index.html` to the root of a new repository and publish the main branch under Settings > Pages. No build step is required.
+### Controls
 
-## Controls
+- WASD: camera-relative movement; click the world to capture the mouse, then move to look freely. The capture click does not attack.
+- Shift: sprint; Space: dodge; left click or F: attack.
+- E: interact; 1–8: hotbar; Tab: inventory; C: crafting; B: building; M: world atlas.
+- Q: eat; H: drink; R: block while carrying a shield; Escape: release mouse and pause/save. Menus release the mouse; click back into the world to recapture. Right-drag remains a fallback if pointer lock is denied.
 
-- WASD: move relative to camera; click the world to capture the mouse, then move the mouse to look freely. The capture click does not attack.
-- Shift: sprint; Space: dodge; left click or F: attack
-- E: interact with nearest resource, structure, grave, water or altar
-- 1–8: hotbar; Tab: inventory; C: crafting; B: building
-- Q: eat; H: drink; R: block while carrying a shield; Escape: release mouse and open pause/save menu. Inventory, crafting and building menus also release the mouse; close the menu and click the world to capture again. Touch drag still works. If the browser denies pointer lock, right-drag and F attack remain available.
+Gather loose resources first, craft tools, and establish a camp with storage. Craft a frostweave cloak or carry an equipped torch before exploring Whitewind. Explore the world atlas and journal to find landmarks and guardian offerings.
 
-Collect loose resources first, craft basic tools, then build a shelter, workbench and storage chest. Gather wood with an axe and stone/ore with a pickaxe. Use the journal to track boss offerings and progression. Three biomes: Briarwood, Mirefen, Cinderreach. Red diamonds on the minimap mark altars; yellow dots mark dropped supplies and graves.
+### Saves
 
-## Saves
+The original local-storage key and save version are retained. Existing worlds gain the outer wilderness once, preserving their seed, original resource IDs, player inventory, buildings, graves and guardian progression. New games include the expansion from the start. Export a JSON backup before upgrading or changing devices. Saves are local to the browser origin, not cloud-synchronised.
 
-Autosaves every 10 seconds, after major actions and on leaving the game. Browser storage is scoped to the site/origin. The save menu supports JSON export and import. Keep backups before switching devices, changing hosting origin or replacing a world. Saves are not cloud-synchronised. Local storage availability is browser-dependent.
+### Testing and limitations
 
-## Current scope and testing
-
-Prototype with procedural resource placement, four enemy types, three summoning bosses, weight/stack-limited inventory, crafting, placeable structures, chest transfer, death recovery, environmental hazards and day/night cycles. Low-poly graphics use an embedded WebGL renderer. JavaScript syntax and core gameplay functions (gathering, crafting, weight enforcement, chest transfer, summoning, death, save serialization) were tested using an isolated browser with mocked WebGL and storage. Actual GPU rendering, real browser-storage persistence and a complete end-to-end playthrough remain unverified because the test environment blocks navigation and WebGL. No multiplayer, cloud sync, audio or advanced building snapping yet.
+JavaScript syntax, world expansion/idempotence, original resource preservation, unique resource IDs, initial boot, menu rendering, discovery and one-time caches, well construction and water collection, new guardian summoning, render-function execution and save validation passed isolated JavaScript tests with mocked DOM, WebGL and storage. Actual GPU rendering, pointer lock, real browser persistence and end-to-end balancing still need live playtesting. No multiplayer or cloud sync.
